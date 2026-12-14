@@ -1,6 +1,9 @@
 import { createClient } from "@/utils/supabase/client";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL ||
+  process.env.NEXT_PUBLIC_BACKEND_URL ||
+  "http://127.0.0.1:8000";
 
 /**
  * Resizes and compresses an image file on the client if it exceeds maxDimension or 2MB.
@@ -113,6 +116,9 @@ export async function uploadArtisanAsset(
       if (json.url) {
         return { success: true, url: json.url };
       }
+    } else {
+      const errBody = await res.json().catch(() => ({}));
+      console.warn("Backend upload-asset returned error:", res.status, errBody?.detail);
     }
   } catch (err) {
     console.warn("Backend upload-asset call failed, trying direct Supabase storage:", err);

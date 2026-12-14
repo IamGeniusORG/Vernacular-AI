@@ -135,9 +135,12 @@ export default function BuyerProfilePage() {
 
       // 2. Backend API update
       try {
+        const { data: { session } } = await supabase.auth.getSession();
+        const headers: Record<string, string> = { "Content-Type": "application/json" };
+        if (session?.access_token) headers["Authorization"] = `Bearer ${session.access_token}`;
         await fetch(`${API_BASE}/api/v1/artisans/${artisanId}`, {
           method: "PATCH",
-          headers: { "Content-Type": "application/json" },
+          headers,
           body: JSON.stringify({ avatar_url: newAvatarUrl }),
         });
       } catch (e) {
@@ -180,9 +183,12 @@ export default function BuyerProfilePage() {
 
       // 2. Backend API update
       try {
+        const { data: { session } } = await supabase.auth.getSession();
+        const headers: Record<string, string> = { "Content-Type": "application/json" };
+        if (session?.access_token) headers["Authorization"] = `Bearer ${session.access_token}`;
         await fetch(`${API_BASE}/api/v1/artisans/${artisanId}`, {
           method: "PATCH",
-          headers: { "Content-Type": "application/json" },
+          headers,
           body: JSON.stringify({ full_name: trimmed }),
         });
       } catch (e) {

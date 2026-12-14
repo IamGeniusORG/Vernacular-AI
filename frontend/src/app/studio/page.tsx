@@ -135,10 +135,12 @@ export default function Home() {
   const [isActivatingArtisan, setIsActivatingArtisan] = useState(false);
   const [isDeleteAccountModalOpen, setIsDeleteAccountModalOpen] = useState(false);
   const [isDeletingAccount, setIsDeletingAccount] = useState(false);
+  const [deleteAccountError, setDeleteAccountError] = useState<string | null>(null);
 
   const handleDeleteAccount = async () => {
     if (!artisanId) return;
     setIsDeletingAccount(true);
+    setDeleteAccountError(null);
     try {
       const {
         data: { session },
@@ -157,8 +159,12 @@ export default function Home() {
         throw new Error(err.detail || "Failed to delete account");
       }
 
-      // Clear local auth & storage
-      await logout();
+      // Clear local auth & storage (ignore signOut errors if auth user was already removed)
+      try {
+        await logout();
+      } catch (logoutErr) {
+        console.warn("Post-deletion signOut notice:", logoutErr);
+      }
       setIsDeleteAccountModalOpen(false);
       showToast("Your account and data have been permanently erased.");
 
@@ -170,6 +176,7 @@ export default function Home() {
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Failed to delete account";
+      setDeleteAccountError(msg);
       showToast(msg);
       setIsDeletingAccount(false);
     }
@@ -2899,7 +2906,7 @@ export default function Home() {
 
         {/* ── Toast ── */}
         {toastMsg && (
-          <div className="absolute bottom-24 left-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 shadow-xl z-30 animate-in slide-in-from-bottom-4 duration-300">
+          <div className="fixed bottom-24 left-1/2 -translate-x-1/2 w-[90%] max-w-md bg-slate-900 text-white px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 shadow-xl z-[150] animate-in slide-in-from-bottom-4 duration-300">
             <CheckCircle size={16} className="text-emerald-400 shrink-0" /> {toastMsg}
           </div>
         )}
@@ -3300,6 +3307,13 @@ export default function Home() {
                   </div>
                 </div>
               </div>
+
+              {deleteAccountError && (
+                <div className="w-full bg-red-50 border border-red-200 rounded-xl p-3 text-left mb-4 flex items-start gap-2 text-xs text-red-700 font-medium">
+                  <AlertCircle size={15} className="shrink-0 mt-0.5 text-red-600" />
+                  <span>{deleteAccountError}</span>
+                </div>
+              )}
 
               {/* Action Buttons: "Stay with us" and "Leave and Delete Data" */}
               <div className="w-full flex flex-col sm:flex-row gap-2.5">

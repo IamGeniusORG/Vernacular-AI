@@ -1,3 +1,4 @@
+import os
 from typing import Optional
 from fastapi import Header, HTTPException, status
 from app.core.supabase_client import supabase

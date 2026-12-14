@@ -116,7 +116,7 @@ export const syncOfflineQueue = async (
   const queue = await getOfflineQueue();
   if (!queue.length) return { synced: 0, failed: 0 };
 
-  const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
+  const backendUrl = process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000";
   let synced = 0;
   let failed = 0;
 

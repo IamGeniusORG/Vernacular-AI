@@ -122,7 +122,7 @@ export default function StorefrontClient({ products, artisan }: Props) {
   // Non-blocking visitor analytics tracking
   useEffect(() => {
     if (!artisan?.id) return;
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
+    const backendUrl = process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000";
     try {
       fetch(`${backendUrl}/api/v1/analytics/view`, {
         method: "POST",
@@ -257,7 +257,7 @@ export default function StorefrontClient({ products, artisan }: Props) {
     buyerName?: string
   ) => {
     try {
-      const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
+      const backendUrl = process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000";
       await fetch(`${backendUrl}/api/v1/orders/record`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -302,7 +302,7 @@ export default function StorefrontClient({ products, artisan }: Props) {
     if (typeof navigator !== "undefined" && !navigator.onLine) {
       await enqueueOfflineAction({
         type: "GENERIC_API",
-        endpoint: `${process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000"}/api/v1/orders/record`,
+        endpoint: `${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/api/v1/orders/record`,
         method: "POST",
         payload: {
           product_id: activeUpiProduct.id,
@@ -401,7 +401,7 @@ export default function StorefrontClient({ products, artisan }: Props) {
     if (typeof navigator !== "undefined" && !navigator.onLine) {
       await enqueueOfflineAction({
         type: "GENERIC_API",
-        endpoint: `${process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000"}/api/v1/artisans/${artisan.id}/tip`,
+        endpoint: `${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000"}/api/v1/artisans/${artisan.id}/tip`,
         method: "POST",
         payload: {
           amount: effectiveTipAmount,
@@ -423,7 +423,7 @@ export default function StorefrontClient({ products, artisan }: Props) {
     }
 
     try {
-      const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
+      const backendUrl = process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000";
       await fetch(`${backendUrl}/api/v1/artisans/${artisan.id}/tip`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
