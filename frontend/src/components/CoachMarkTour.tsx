@@ -8,9 +8,9 @@ import {
   getTourRouteKey,
   TOUR_STEPS_BY_ROUTE,
   TOUR_UI_LABELS,
+  TourRouteKey,
   TourStep,
 } from "@/lib/tourSteps";
-import { REPLAY_TOUR_EVENT } from "@/components/TourHelpButton";
 
 interface HighlightRect {
   top: number;
@@ -21,7 +21,7 @@ interface HighlightRect {
 
 const CUTOUT_PADDING = 7;
 const CUTOUT_RADIUS = 12;
-const TOOLTIP_MAX_WIDTH = 310;
+const TOOLTIP_MAX_WIDTH = 320;
 const VIEWPORT_MARGIN = 12;
 
 const emptySubscribe = () => () => {};
@@ -45,19 +45,29 @@ function isElementVisible(el: Element | null): el is HTMLElement {
   return true;
 }
 
+function resolveStepElement(step: TourStep): HTMLElement | null {
+  const primary = document.querySelector(step.selector);
+  if (isElementVisible(primary)) return primary;
+  if (step.fallbackSelector) {
+    const fallback = document.querySelector(step.fallbackSelector);
+    if (isElementVisible(fallback)) return fallback;
+  }
+  return null;
+}
+
 export default function CoachMarkTour() {
   const pathname = usePathname();
   const { activeLanguage } = useLanguage();
 
   const isMounted = useIsClient();
   const [isOpen, setIsOpen] = useState(false);
-  const [activeRouteKey, setActiveRouteKey] = useState<string | null>(null);
+  const [activeTourKey, setActiveTourKey] = useState<TourRouteKey | null>(null);
   const [visibleSteps, setVisibleSteps] = useState<TourStep[]>([]);
   const [stepIndex, setStepIndex] = useState(0);
   const [targetRect, setTargetRect] = useState<HighlightRect | null>(null);
   const [tooltipSize, setTooltipSize] = useState<{ width: number; height: number }>({
-    width: 300,
-    height: 170,
+    width: 310,
+    height: 185,
   });
 
   const tooltipRef = useRef<HTMLDivElement | null>(null);
@@ -67,15 +77,12 @@ export default function CoachMarkTour() {
   const labels = TOUR_UI_LABELS[activeLanguage] || TOUR_UI_LABELS.en;
   const currentStep = visibleSteps[stepIndex] || null;
 
-  const collectVisibleSteps = useCallback((key: NonNullable<typeof routeKey>): TourStep[] => {
+  const collectVisibleSteps = useCallback((key: TourRouteKey): TourStep[] => {
     const candidates = TOUR_STEPS_BY_ROUTE[key] || [];
-    return candidates.filter((step) => {
-      const el = document.querySelector(step.selector);
-      return isElementVisible(el);
-    });
+    return candidates.filter((step) => resolveStepElement(step) !== null);
   }, []);
 
-  const markRouteSeen = useCallback((key: NonNullable<typeof routeKey>) => {
+  const markTourSeen = useCallback((key: TourRouteKey) => {
     if (typeof window === "undefined") return;
     try {
       localStorage.setItem(`vernacular_tour_seen_${key}`, "1");
@@ -88,63 +95,72 @@ export default function CoachMarkTour() {
     setIsOpen(false);
     setTargetRect(null);
     activeElementRef.current = null;
-    if (routeKey) {
-      markRouteSeen(routeKey);
+    if (activeTourKey) {
+      markTourSeen(activeTourKey);
     }
-  }, [routeKey, markRouteSeen]);
+  }, [activeTourKey, markTourSeen]);
 
-  const startTour = useCallback(
-    (force = false) => {
-      if (!routeKey || typeof window === "undefined") return;
+  const startTourForKey = useCallback(
+    (key: TourRouteKey) => {
+      if (typeof window === "undefined") return;
 
-      if (!force) {
-        try {
-          const alreadySeen = localStorage.getItem(`vernacular_tour_seen_${routeKey}`);
-          if (alreadySeen === "1") return;
-        } catch {
-          // ignore
-        }
+      try {
+        const alreadySeen = localStorage.getItem(`vernacular_tour_seen_${key}`);
+        if (alreadySeen === "1") return;
+      } catch {
+        // ignore
       }
 
-      const steps = collectVisibleSteps(routeKey);
+      const steps = collectVisibleSteps(key);
       if (steps.length === 0) return;
 
-      setActiveRouteKey(routeKey);
+      setActiveTourKey(key);
       setVisibleSteps(steps);
       setStepIndex(0);
       setIsOpen(true);
     },
-    [routeKey, collectVisibleSteps]
+    [collectVisibleSteps]
   );
 
-  // Auto-trigger on first visit to each route (600ms after hydration/render)
+  // One-time auto-trigger when user lands on a new page for the first time
   useEffect(() => {
     if (!isMounted || !routeKey) return;
 
     const timer = setTimeout(() => {
-      startTour(false);
-    }, 600);
+      startTourForKey(routeKey);
+    }, 650);
 
     return () => clearTimeout(timer);
-  }, [isMounted, routeKey, startTour]);
+  }, [isMounted, routeKey, startTourForKey]);
 
-  // Listen for manual replay trigger from "?" Guide button
+  // One-time auto-trigger for Studio sub-tabs (My Catalog, Branding, Insights)
   useEffect(() => {
     if (!isMounted) return;
-    const handleReplay = () => {
-      startTour(true);
+
+    let tabTimer: ReturnType<typeof setTimeout> | null = null;
+    const handleStudioTab = (e: Event) => {
+      const custom = e as CustomEvent<"catalog" | "branding" | "insights">;
+      const tab = custom.detail;
+      const subKey: TourRouteKey = `studio-${tab}`;
+      if (tabTimer) clearTimeout(tabTimer);
+      tabTimer = setTimeout(() => {
+        startTourForKey(subKey);
+      }, 450);
     };
-    window.addEventListener(REPLAY_TOUR_EVENT, handleReplay);
-    return () => window.removeEventListener(REPLAY_TOUR_EVENT, handleReplay);
-  }, [isMounted, startTour]);
+
+    window.addEventListener("vernacular:studio-tab", handleStudioTab);
+    return () => {
+      if (tabTimer) clearTimeout(tabTimer);
+      window.removeEventListener("vernacular:studio-tab", handleStudioTab);
+    };
+  }, [isMounted, startTourForKey]);
 
   // Measure target rect & keep synced via scroll, resize, and ResizeObserver
   const updateTargetRect = useCallback(() => {
     if (!isOpen || !currentStep) return;
 
-    const el = document.querySelector(currentStep.selector);
-    if (!isElementVisible(el)) {
-      // Target disappeared (e.g., viewport resized or tab changed); skip gracefully
+    const el = resolveStepElement(currentStep);
+    if (!el) {
       if (stepIndex < visibleSteps.length - 1) {
         setStepIndex((i) => i + 1);
       } else {
@@ -163,12 +179,19 @@ export default function CoachMarkTour() {
     });
   }, [isOpen, currentStep, stepIndex, visibleSteps.length, closeTour]);
 
+  const isTourActiveForRoute =
+    isOpen &&
+    activeTourKey !== null &&
+    routeKey !== null &&
+    (activeTourKey === routeKey ||
+      (routeKey === "studio" && activeTourKey.startsWith("studio-")));
+
   // Smooth scroll target into view when step changes
   useEffect(() => {
-    if (!isOpen || !currentStep || activeRouteKey !== routeKey) return;
+    if (!isTourActiveForRoute || !currentStep) return;
 
-    const el = document.querySelector(currentStep.selector);
-    if (isElementVisible(el)) {
+    const el = resolveStepElement(currentStep);
+    if (el) {
       activeElementRef.current = el;
       try {
         el.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
@@ -184,11 +207,11 @@ export default function CoachMarkTour() {
       window.cancelAnimationFrame(rafId);
       clearTimeout(settleTimer);
     };
-  }, [isOpen, currentStep, activeRouteKey, routeKey, updateTargetRect]);
+  }, [isTourActiveForRoute, currentStep, updateTargetRect]);
 
   // Track window resize, scroll, and element resize
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isTourActiveForRoute) return;
 
     const handleReposition = () => updateTargetRect();
     window.addEventListener("resize", handleReposition, { passive: true });
@@ -208,16 +231,16 @@ export default function CoachMarkTour() {
       window.removeEventListener("scroll", handleReposition, { capture: true });
       observer?.disconnect();
     };
-  }, [isOpen, stepIndex, updateTargetRect]);
+  }, [isTourActiveForRoute, stepIndex, updateTargetRect]);
 
   // Measure tooltip card dimensions for collision detection
   useEffect(() => {
-    if (!isOpen || !tooltipRef.current) return;
+    if (!isTourActiveForRoute || !tooltipRef.current) return;
     const rect = tooltipRef.current.getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) {
       setTooltipSize({ width: rect.width, height: rect.height });
     }
-  }, [isOpen, stepIndex, activeLanguage]);
+  }, [isTourActiveForRoute, stepIndex, activeLanguage]);
 
   const handleNext = useCallback(() => {
     if (stepIndex < visibleSteps.length - 1) {
@@ -235,14 +258,17 @@ export default function CoachMarkTour() {
 
   // Keyboard support: Escape to dismiss, ArrowRight / Enter to advance
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isTourActiveForRoute) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
         closeTour();
       } else if (e.key === "ArrowRight" || e.key === "Enter") {
-        // Do not hijack Enter if user is interacting with the language toggle itself
-        if (currentStep?.allowTargetClick && document.activeElement && activeElementRef.current?.contains(document.activeElement)) {
+        if (
+          currentStep?.allowTargetClick &&
+          document.activeElement &&
+          activeElementRef.current?.contains(document.activeElement)
+        ) {
           return;
         }
         e.preventDefault();
@@ -255,19 +281,18 @@ export default function CoachMarkTour() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, currentStep, closeTour, handleNext, handleBack]);
+  }, [isTourActiveForRoute, currentStep, closeTour, handleNext, handleBack]);
 
-  if (!isMounted || !isOpen || activeRouteKey !== routeKey || !currentStep || !targetRect) {
+  if (!isMounted || !isTourActiveForRoute || !currentStep || !targetRect) {
     return null;
   }
 
   const vw = typeof window !== "undefined" ? window.innerWidth : 375;
   const vh = typeof window !== "undefined" ? window.innerHeight : 812;
   const cardWidth = Math.min(TOOLTIP_MAX_WIDTH, vw - VIEWPORT_MARGIN * 2);
-  const cardHeight = tooltipSize.height || 170;
+  const cardHeight = tooltipSize.height || 185;
   const gap = 12;
 
-  // Compute collision-safe tooltip position
   const spaceBelow = vh - (targetRect.top + targetRect.height);
   const spaceAbove = targetRect.top;
   const preferred = currentStep.placement || "auto";
@@ -286,14 +311,12 @@ export default function CoachMarkTour() {
   } else if (canFitAbove) {
     top = targetRect.top - cardHeight - gap;
   } else {
-    // Fallback: place in whichever vertical half has more space, clamped safely
     top =
       spaceBelow >= spaceAbove
         ? Math.min(vh - cardHeight - VIEWPORT_MARGIN, targetRect.top + targetRect.height + gap)
         : Math.max(VIEWPORT_MARGIN, targetRect.top - cardHeight - gap);
   }
 
-  // Center horizontally relative to spotlighted target, then clamp within viewport
   const idealLeft = targetRect.left + targetRect.width / 2 - cardWidth / 2;
   const left = Math.max(VIEWPORT_MARGIN, Math.min(vw - cardWidth - VIEWPORT_MARGIN, idealLeft));
   top = Math.max(VIEWPORT_MARGIN, Math.min(vh - cardHeight - VIEWPORT_MARGIN, top));

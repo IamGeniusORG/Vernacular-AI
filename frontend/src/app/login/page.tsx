@@ -7,7 +7,6 @@ import { playfair } from "@/lib/fonts";
 import { Loader2, ShoppingBag, Sparkles } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import LanguageToggle from "@/components/LanguageToggle";
-import TourHelpButton from "@/components/TourHelpButton";
 import { LanguageTransitionWrapper } from "@/components/LanguageTransitionProvider";
 
 function LoginContent() {
@@ -73,7 +72,6 @@ function LoginContent() {
         <div data-tour="language-toggle">
           <LanguageToggle />
         </div>
-        <TourHelpButton compact />
       </div>
 
       <LanguageTransitionWrapper

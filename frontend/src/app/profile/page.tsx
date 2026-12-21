@@ -23,7 +23,6 @@ import {
 import UniversalAvatar from "@/components/UniversalAvatar";
 import UserDropdown from "@/components/UserDropdown";
 import LanguageToggle from "@/components/LanguageToggle";
-import TourHelpButton from "@/components/TourHelpButton";
 import { LanguageTransitionWrapper } from "@/components/LanguageTransitionProvider";
 import { usePreferences } from "@/context/PreferencesContext";
 import { useArtisan } from "@/context/ArtisanContext";
@@ -257,7 +256,6 @@ export default function BuyerProfilePage() {
             <div data-tour="language-toggle">
               <LanguageToggle />
             </div>
-            <TourHelpButton compact />
             <Link
               href="/login"
               className="px-4 py-2 bg-stone-900 text-white rounded-full text-xs font-semibold hover:bg-stone-800 transition shadow-sm"
@@ -324,7 +322,6 @@ export default function BuyerProfilePage() {
           <div data-tour="language-toggle">
             <LanguageToggle />
           </div>
-          <TourHelpButton compact />
           <UserDropdown />
         </div>
       </header>
@@ -588,7 +585,7 @@ export default function BuyerProfilePage() {
           </section>
 
           {/* ── Section 3: Saved Favorites / Wishlist UI Placeholder ── */}
-          <section className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm">
+          <section data-tour="profile-wishlist" className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-2">
                 <Heart size={18} className="text-rose-500 fill-rose-500" />

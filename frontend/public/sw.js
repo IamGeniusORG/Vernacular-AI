@@ -1,7 +1,7 @@
-// Vernacular AI Native Service Worker (v9-coach-marks)
+// Vernacular AI Native Service Worker (v10-tour-onboarding)
 // Fail-Safe Architecture, Safe Timeout Resolution & Aggressive Cache Purging
 
-const CACHE_NAME = "vernacular-v9-coach-marks";
+const CACHE_NAME = "vernacular-v10-tour-onboarding";
 const URLS_TO_PRECACHE = [
   "/",
   "/shop",

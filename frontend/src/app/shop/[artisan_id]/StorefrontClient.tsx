@@ -14,7 +14,6 @@ import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import UniversalAvatar from "@/components/UniversalAvatar";
 import UserDropdown from "@/components/UserDropdown";
 import LanguageToggle from "@/components/LanguageToggle";
-import TourHelpButton from "@/components/TourHelpButton";
 import { LanguageTransitionWrapper } from "@/components/LanguageTransitionProvider";
 import { usePreferences } from "@/context/PreferencesContext";
 import { enqueueOfflineAction } from "@/lib/offlineQueue";
@@ -494,7 +493,6 @@ export default function StorefrontClient({ products, artisan }: Props) {
             <div data-tour="language-toggle">
               <LanguageToggle />
             </div>
-            <TourHelpButton compact />
             {isOwner && (
               <Link
                 href="/studio"
@@ -820,7 +818,10 @@ export default function StorefrontClient({ products, artisan }: Props) {
                 className="group flex flex-col justify-between bg-white/70 backdrop-blur-xs rounded-2xl p-2 sm:p-3 border border-stone-200/80 shadow-2xs hover:shadow-lg transition-all duration-300 w-full h-full relative"
               >
                 {/* Image Container with strict 4/5 aspect ratio */}
-                <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-stone-100 border border-stone-200/80 mb-2 sm:mb-3">
+                <div
+                  data-tour={idx === 0 ? "first-product-card" : undefined}
+                  className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-stone-100 border border-stone-200/80 mb-2 sm:mb-3"
+                >
                   {(() => {
                     const heroImage = productFailedImages[product.id]
                       ? getProductFallbackImage(product.ai_title_en || product.ai_title_local)

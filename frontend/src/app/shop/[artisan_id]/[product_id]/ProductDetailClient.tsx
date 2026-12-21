@@ -27,7 +27,6 @@ import { PayPalButtons } from "@paypal/react-paypal-js";
 import { type Artisan, type Product, getLocalizedProductTitle, getLocalizedProductDesc } from "@/lib/api";
 import { useLanguage } from "@/context/LanguageContext";
 import { usePreferences } from "@/context/PreferencesContext";
-import TourHelpButton from "@/components/TourHelpButton";
 import { playfair } from "@/lib/fonts";
 import UniversalAvatar from "@/components/UniversalAvatar";
 import { enqueueOfflineAction, isOffline } from "@/lib/offlineQueue";
@@ -287,7 +286,6 @@ export default function ProductDetailClient({ artisan, product }: Props) {
             >
               {copiedLink ? <Check size={16} className="text-emerald-600" /> : <Share2 size={16} />}
             </button>
-            <TourHelpButton compact />
           </div>
         </div>
       </header>

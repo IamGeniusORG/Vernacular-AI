@@ -5,12 +5,16 @@ export type TourRouteKey =
   | "storefront"
   | "product"
   | "studio"
+  | "studio-catalog"
+  | "studio-branding"
+  | "studio-insights"
   | "profile"
   | "login";
 
 export interface TourStep {
   id: string;
   selector: string;
+  fallbackSelector?: string;
   allowTargetClick?: boolean;
   placement?: "top" | "bottom" | "left" | "right" | "auto";
   title: Record<Language, string>;
@@ -24,7 +28,6 @@ export const TOUR_UI_LABELS: Record<
     back: string;
     skip: string;
     done: string;
-    guide: string;
   }
 > = {
   en: {
@@ -32,21 +35,18 @@ export const TOUR_UI_LABELS: Record<
     back: "Back",
     skip: "Skip",
     done: "Done",
-    guide: "Guide",
   },
   bn: {
     next: "পরবর্তী",
     back: "পিছনে",
     skip: "বাদ দিন",
     done: "সম্পন্ন",
-    guide: "গাইড",
   },
   hi: {
     next: "आगे",
     back: "पीछे",
     skip: "छोड़ें",
     done: "पूर्ण",
-    guide: "गाइड",
   },
 };
 
@@ -74,29 +74,29 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       allowTargetClick: true,
       placement: "bottom",
       title: {
-        en: "Choose Your Language",
-        bn: "আপনার পছন্দের ভাষা বেছে নিন",
-        hi: "अपनी भाषा चुनें",
+        en: "1. Switch Language in Real Time",
+        bn: "১. সাথে সাথে ভাষা পরিবর্তন করুন",
+        hi: "1. तुरंत अपनी भाषा बदलें",
       },
       description: {
-        en: "Tap here anytime to switch between English, বাংলা, and हिन्दी. The entire guide updates instantly.",
-        bn: "এখানে ট্যাপ করে বাংলা, हिन्दी বা English বেছে নিন। পুরো গাইড সাথে সাথে আপনার ভাষায় বদলে যাবে।",
-        hi: "यहाँ टैप करके हिन्दी, বাংলা या English चुनें। पूरी गाइड तुरंत आपकी भाषा में बदल जाएगी।",
+        en: "Tap EN, हिन्दी, or বাংলা right here. Every heading, button, product story, and this walkthrough updates live without reloading.",
+        bn: "এখানে EN, বাংলা বা हिन्दी-তে ট্যাপ করুন। পুরো ওয়েবসাইট, শাড়ির গল্প এবং এই গাইড সাথে সাথে আপনার ভাষায় বদলে যাবে।",
+        hi: "यहाँ EN, हिन्दी या বাংলা पर टैप करें। पूरी वेबसाइट, साड़ियों की कहानी और यह गाइड तुरंत आपकी भाषा में बदल जाएगी।",
       },
     },
     {
-      id: "heritage-grid",
-      selector: '[data-tour="heritage-grid"]',
-      placement: "top",
+      id: "auth-entry",
+      selector: '[data-tour="auth-entry"]',
+      placement: "bottom",
       title: {
-        en: "Handpicked Heritage Looms",
-        bn: "খাঁটি তাঁতের সংগ্রহ দেখুন",
-        hi: "असली हथकरघा संग्रह देखें",
+        en: "2. Sign In & Account Menu",
+        bn: "২. সাইন ইন ও অ্যাকাউন্ট মেনু",
+        hi: "2. साइन इन और अकाउंट मेन्यू",
       },
       description: {
-        en: "Browse authentic Jamdani, Baluchari, Khadi, and Phulia Taant sarees directly from Bengal's master weavers.",
-        bn: "বাংলার তাঁতিদের তৈরি জামদানি, বালুচরি, খাদি ও ফুলিয়া তাঁতের শাড়ি সরাসরি এখানে দেখতে পাবেন।",
-        hi: "बंगाल के बुनकरों की असली जामदानी, बालूचरी, खादी और फुलिया तांत साड़ियाँ सीधे यहाँ देखें।",
+        en: "New here? Tap Sign In for 1-tap Google login as a Shopper or Artisan. Once signed in, open your Profile or Studio right from here.",
+        bn: "প্রথমবার এলে এখান থেকে এক ট্যাপে গুগল দিয়ে ক্রেতা বা কারিগর হিসেবে সাইন ইন করুন। লগ ইন থাকলে প্রোফাইল ও স্টুডিও পাবেন এখানেই।",
+        hi: "नए हैं? यहाँ से 1-टैप Google लॉगिन करके खरीदार या कारीगर बनें। लॉगिन के बाद आपकी प्रोफ़ाइल और स्टूडियो यहीं से खुलेंगे।",
       },
     },
     {
@@ -104,14 +104,31 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="voice-search"]',
       placement: "bottom",
       title: {
-        en: "Search by Voice or Craft",
-        bn: "কথা বলে বা লিখে খুঁজুন",
-        hi: "बोलकर या लिखकर खोजें",
+        en: "3. Search Artisans by Voice or Craft",
+        bn: "৩. কথা বলে বা লিখে তাঁতি খুঁজুন",
+        hi: "3. बोलकर या लिखकर बुनकर खोजें",
       },
       description: {
-        en: "Tap the mic and speak naturally in your language—or type a weaver's name, district, or saree style.",
-        bn: "মাইক বোতামে ট্যাপ করে নিজের ভাষায় বলুন অথবা জেলার নাম ও শাড়ির ধরন লিখে সহজেই খুঁজুন।",
-        hi: "माइक बटन दबाकर अपनी भाषा में बोलें या जिले और साड़ी के नाम से बुनकर खोजें।",
+        en: "Tap the mic and speak naturally (e.g. 'silk saree from Nadia') or type any weaver's name, district, or handloom weave.",
+        bn: "মাইক বোতামে ট্যাপ করে নিজের ভাষায় বলুন অথবা তাঁতির নাম, জেলা বা শাড়ির ধরন লিখে মুহূর্তেই খুঁজে নিন।",
+        hi: "माइक बटन दबाकर बोलें (जैसे 'नदिया की सिल्क साड़ी') या किसी बुनकर का नाम, जिला या बुनाई लिखकर खोजें।",
+      },
+    },
+    {
+      id: "sample-artisan",
+      selector: '[data-tour="sample-artisan"]',
+      fallbackSelector: '[data-tour="artisan-card"]',
+      allowTargetClick: true,
+      placement: "top",
+      title: {
+        en: "4. Try Sample Storefront: Tanmay Dey",
+        bn: "৪. নমুনা দোকান দেখুন: তন্ময় দে (Tanmay Dey)",
+        hi: "4. सैंपल स्टोर देखें: तन्मय डे (Tanmay Dey)",
+      },
+      description: {
+        en: "Each card is a real weaver's boutique. Tap 'Tanmay Dey' right now (or press Next) to browse all live handloom listings inside his store.",
+        bn: "প্রতিটি কার্ড এক একজন আসল তাঁতির দোকান। এখনই 'Tanmay Dey'-এর উপর ক্লিক করে তাঁর সব শাড়ি ও লাইভ দাম দেখুন।",
+        hi: "हर कार्ड एक असली बुनकर की दुकान है। अभी 'Tanmay Dey' पर क्लिक करें (या आगे दबाएं) और उनकी सभी साड़ियों की लिस्टिंग देखें।",
       },
     },
     {
@@ -119,14 +136,14 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="studio-nav"]',
       placement: "top",
       title: {
-        en: "Artisan Studio",
-        bn: "কারিগর স্টুডিও",
-        hi: "कारीगर स्टूडियो",
+        en: "5. Open Artisan Studio (For Weavers)",
+        bn: "৫. কারিগর স্টুডিও (তাঁতিদের জন্য)",
+        hi: "5. कारीगर स्टूडियो (बुनकरों के लिए)",
       },
       description: {
-        en: "Are you a weaver? Open Artisan Studio to snap saree photos, record your voice story, and publish in 3 languages.",
-        bn: "আপনি কি তাঁতি? নিজের স্টুডিও খুলুন—ছবি তুলে ও কথা বলে কয়েক সেকেন্ডে ৩টি ভাষায় ক্যাটালগ তৈরি করুন।",
-        hi: "क्या आप बुनकर हैं? स्टूडियो खोलें, फोटो खींचें और बोलकर 3 भाषाओं में अपना कैटलॉग बनाएं।",
+        en: "Weavers can tap here to open the AI Studio—snap photos, speak in Bengali or Hindi, set stock quantity, and publish globally.",
+        bn: "আপনি তাঁতি হলে এখানে ট্যাপ করে স্টুডিও খুলুন—ছবি তুলে, নিজের ভাষায় কথা বলে ও স্টক দিয়ে পণ্য প্রকাশ করুন।",
+        hi: "बुनकर यहाँ टैप करके AI स्टूडियो खोल सकते हैं—फोटो लें, अपनी भाषा में बोलें, स्टॉक सेट करें और दुनिया भर में बेचें।",
       },
     },
   ],
@@ -138,29 +155,30 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       allowTargetClick: true,
       placement: "bottom",
       title: {
-        en: "Switch Storefront Language",
-        bn: "দোকানের ভাষা বদলান",
-        hi: "दुकान की भाषा बदलें",
+        en: "1. Live Storefront Translation",
+        bn: "১. তাৎক্ষণিক দোকানের অনুবাদ",
+        hi: "1. लाइव स्टोर अनुवाद",
       },
       description: {
-        en: "Switch to বাংলা or हिन्दी to read every saree's story and specifications in your preferred language.",
-        bn: "প্রতিটি শাড়ির বিবরণ ও গল্প আপনার ভাষায় পড়তে এখানে ট্যাপ করে ভাষা পরিবর্তন করুন।",
-        hi: "हर साड़ी का विवरण और कहानी अपनी भाषा में पढ़ने के लिए यहाँ से भाषा बदलें।",
+        en: "Switch between English, বাংলা, and हिन्दी at any time—every product title and craft description translates in real time.",
+        bn: "যেকোনো সময় English, বাংলা বা हिन्दी বেছে নিন—প্রতিটি শাড়ির নাম ও বিবরণ সাথে সাথেই আপনার ভাষায় দেখাবে।",
+        hi: "कभी भी English, हिन्दी या বাংলা चुनें—हर साड़ी का नाम और विवरण तुरंत आपकी भाषा में बदल जाएगा।",
       },
     },
     {
       id: "storefront-checkout-mode",
       selector: '[data-tour="storefront-checkout-mode"]',
+      allowTargetClick: true,
       placement: "bottom",
       title: {
-        en: "India (INR) or Global Export (USD)",
-        bn: "ভারত (₹) অথবা বিদেশ (USD)",
-        hi: "भारत (₹) या वैश्विक निर्यात (USD)",
+        en: "2. India (UPI ₹) vs. Global Export (USD)",
+        bn: "২. ভারত (UPI ₹) বনাম বিদেশ (USD)",
+        hi: "2. भारत (UPI ₹) बनाम वैश्विक निर्यात (USD)",
       },
       description: {
-        en: "Toggle between zero-fee Indian UPI checkout and worldwide insured PayPal export pricing.",
-        bn: "ভারতে UPI পেমেন্ট দেখতে INR এবং বিদেশের জন্য PayPal দাম দেখতে Export মোড বেছে নিন।",
-        hi: "भारत में UPI भुगतान के लिए INR और विदेश से ऑर्डर के लिए Export (USD) चुनें।",
+        en: "Toggle Domestic for 0%-fee Indian UPI QR & WhatsApp ordering, or Global Export to view USD prices with PayPal checkout.",
+        bn: "ভারতের মধ্যে ০% কমিশনে UPI ও হোয়াটসঅ্যাপে কিনতে Domestic, আর বিদেশ থেকে ডলারে PayPal-এ কিনতে Export বেছে নিন।",
+        hi: "भारत में 0% शुल्क के साथ UPI QR और व्हाट्सएप ऑर्डर के लिए Domestic, या विदेश से PayPal भुगतान के लिए Export चुनें।",
       },
     },
     {
@@ -168,14 +186,30 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="heritage-grid"]',
       placement: "top",
       title: {
-        en: "Explore the Weaver's Collection",
-        bn: "তাঁতির সব সৃষ্টি দেখুন",
-        hi: "बुनकर का पूरा संग्रह देखें",
+        en: "3. Browse All Weaver Listings",
+        bn: "৩. তাঁতির সমস্ত তালিকা দেখুন",
+        hi: "3. बुनकर की सभी लिस्टिंग देखें",
       },
       description: {
-        en: "Tap any creation to inspect full-screen photos, weaving timelines, and craftsmanship details.",
-        bn: "যেকোনো শাড়ির বড় ছবি ও বিস্তারিত জানতে কার্ডের উপর ট্যাপ করুন।",
-        hi: "किसी भी साड़ी की बड़ी तस्वीर और पूरी जानकारी देखने के लिए कार्ड पर टैप करें।",
+        en: "Every card shows live price, stock availability, and custom weaving days if an item is currently sold out.",
+        bn: "এখানে প্রতিটি পণ্যের লাইভ দাম, স্টক আছে কিনা এবং স্টক না থাকলে বুনতে কত দিন লাগবে তা দেখতে পাবেন।",
+        hi: "यहाँ हर साड़ी की लाइव कीमत, स्टॉक की स्थिति और आउट ऑफ स्टॉक होने पर बुनाई में लगने वाले दिन दिखते हैं।",
+      },
+    },
+    {
+      id: "first-product-card",
+      selector: '[data-tour="first-product-card"]',
+      allowTargetClick: true,
+      placement: "bottom",
+      title: {
+        en: "4. Open Any Product for Full Details",
+        bn: "৪. বিস্তারিত দেখতে যেকোনো পণ্য খুলুন",
+        hi: "4. पूरी जानकारी के लिए कोई भी उत्पाद खोलें",
+      },
+      description: {
+        en: "Tap this product photo (or press Next) to inspect close-up weave angles, full craft notes, and deep-link sharing.",
+        bn: "এই ছবিতে ট্যাপ করলে শাড়ির বড় ছবি, বুননের বিস্তারিত গল্প এবং সরাসরি শেয়ার করার লিংক পাবেন।",
+        hi: "साड़ी की बड़ी तस्वीरें, बुनाई की पूरी कहानी और शेयर लिंक देखने के लिए इस फ़ोटो पर टैप करें।",
       },
     },
     {
@@ -183,14 +217,14 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="product-actions"]',
       placement: "top",
       title: {
-        en: "Listen, WhatsApp & Direct Pay",
-        bn: "শুনুন, হোয়াটসঅ্যাপ ও সরাসরি পেমেন্ট",
-        hi: "सुनें, व्हाट्सएप और सीधा भुगतान",
+        en: "5. Direct WhatsApp & Zero-Fee Payment",
+        bn: "৫. সরাসরি হোয়াটসঅ্যাপ ও পেমেন্ট",
+        hi: "5. सीधा व्हाट्सएप और 0% शुल्क भुगतान",
       },
       description: {
-        en: "Hear the weaver's voice note, chat directly on WhatsApp, or pay 100% commission-free via UPI or PayPal.",
-        bn: "তাঁতির নিজের কণ্ঠে গল্প শুনুন, হোয়াটসঅ্যাপে কথা বলুন বা কোনো কমিশন ছাড়াই সরাসরি পেমেন্ট করুন।",
-        hi: "बुनकर की आवाज़ सुनें, व्हाट्सएप पर बात करें या बिना किसी कमीशन के सीधा भुगतान करें।",
+        en: "Buy directly on WhatsApp or pay via Instant UPI / PayPal—100% of your payment goes straight to the weaver.",
+        bn: "হোয়াটসঅ্যাপে কথা বলুন অথবা Instant UPI / PayPal দিয়ে কিনুন—পুরো টাকা সরাসরি তাঁতির কাছেই পৌঁছায়।",
+        hi: "सीधे व्हाट्सएप पर ऑर्डर करें या Instant UPI / PayPal से भुगतान करें—100% राशि सीधे बुनकर के पास जाती है।",
       },
     },
   ],
@@ -201,14 +235,14 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="product-gallery"]',
       placement: "bottom",
       title: {
-        en: "Inspect Every Weave Angle",
-        bn: "শাড়ির প্রতিটি দিক দেখুন",
-        hi: "बुनाई की हर झलक देखें",
+        en: "1. Multi-Angle Saree Gallery",
+        bn: "১. শাড়ির সব দিকের ছবি",
+        hi: "1. साड़ी की हर एंगल से गैलरी",
       },
       description: {
-        en: "Swipe or tap thumbnails below to view close-up zari, border, and pallu details.",
-        bn: "নিচের ছোট ছবিগুলোতে ট্যাপ করে শাড়ির পাড়, আঁচল ও বুননের সূক্ষ্ম কাজ দেখুন।",
-        hi: "नीचे दी गई तस्वीरों पर टैप करके साड़ी के बॉर्डर, पल्लू और बारीक बुनाई को देखें।",
+        en: "Tap the thumbnails below the photo to inspect the saree's body, zari border, and pallu craftsmanship up close.",
+        bn: "ছবির নিচের ছোট থাম্বনেইলগুলোতে ট্যাপ করে শাড়ির পাড়, আঁচল ও বুননের সূক্ষ্ম কাজ কাছ থেকে দেখুন।",
+        hi: "फ़ोटो के नीचे दिए थंबनेल पर टैप करके साड़ी के बॉर्डर, पल्लू और बारीक बुनाई को करीब से देखें।",
       },
     },
     {
@@ -216,14 +250,14 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="product-audio"]',
       placement: "top",
       title: {
-        en: "Voice of the Weaver",
-        bn: "তাঁতির নিজের কণ্ঠস্বর",
-        hi: "बुनकर की अपनी आवाज़",
+        en: "2. Hear the Weaver's Own Voice",
+        bn: "২. তাঁতির নিজের কণ্ঠে গল্প শুনুন",
+        hi: "2. बुनकर की अपनी आवाज़ सुनें",
       },
       description: {
-        en: "Play this audio note to hear the artisan describe this piece in their own voice.",
-        bn: "তাঁতি নিজের মুখে শাড়িটি সম্পর্কে কী বলছেন তা শুনতে এখানে প্লে বোতামে চাপ দিন।",
-        hi: "कारीगर अपनी आवाज़ में इस साड़ी के बारे में क्या बता रहे हैं, सुनने के लिए प्ले दबाएं।",
+        en: "Press Play to listen to the artisan describe the thread, dye, and weaving heritage in their native voice.",
+        bn: "তাঁতি নিজের মুখে শাড়িটির সুতো, রঙ ও ঐতিহ্য সম্পর্কে কী বলছেন তা শুনতে প্লে বোতামে ট্যাপ করুন।",
+        hi: "कारीगर अपनी आवाज़ में धागे, रंग और बुनाई की परंपरा के बारे में क्या बता रहे हैं, सुनने के लिए प्ले दबाएं।",
       },
     },
     {
@@ -231,14 +265,14 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="product-authenticity"]',
       placement: "bottom",
       title: {
-        en: "Verified Weaver Cluster",
-        bn: "যাচাইকৃত তাঁত অঞ্চল",
-        hi: "सत्यापित बुनकर क्षेत्र",
+        en: "3. Verified Cluster Provenance",
+        bn: "৩. যাচাইকৃত তাঁত অঞ্চলের প্রমাণ",
+        hi: "3. सत्यापित बुनकर क्षेत्र की पहचान",
       },
       description: {
-        en: "Confirms the authentic regional origin and direct-from-loom provenance of this textile.",
-        bn: "এটি নিশ্চিত করে যে শাড়িটি সরাসরি বাংলার ঐতিহ্যবাহী তাঁত অঞ্চল থেকে আসছে।",
-        hi: "यह प्रमाणित करता है कि यह साड़ी सीधे पारंपरिक बुनकर क्षेत्र से आ रही है।",
+        en: "Shows the authentic weaving district and export readiness so you know the textile comes straight from the loom.",
+        bn: "এটি দেখায় শাড়িটি কোন ঐতিহ্যবাহী তাঁত অঞ্চল থেকে এসেছে—একদম সরাসরি তাঁত থেকে কেনার নিশ্চয়তা।",
+        hi: "यह बताता है कि साड़ी किस पारंपरिक बुनकर जिले से है—ताकि आपको सीधे करघे से शुद्ध हस्तशिल्प मिले।",
       },
     },
     {
@@ -246,14 +280,14 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="product-actions"]',
       placement: "top",
       title: {
-        en: "Zero-Commission Direct Order",
-        bn: "সরাসরি অর্ডার ও পেমেন্ট",
-        hi: "सीधा ऑर्डर और भुगतान",
+        en: "4. Order, Tip, or Custom Request",
+        bn: "৪. অর্ডার, টিপ বা কাস্টম অনুরোধ",
+        hi: "4. ऑर्डर, टिप या कस्टम अनुरोध",
       },
       description: {
-        en: "Buy instantly via UPI or PayPal, or message the weaver on WhatsApp for custom orders.",
-        bn: "UPI বা PayPal দিয়ে সরাসরি কিনুন, অথবা কাস্টম অর্ডারের জন্য হোয়াটসঅ্যাপে মেসেজ করুন।",
-        hi: "UPI या PayPal से तुरंत खरीदें, या कस्टम ऑर्डर के लिए व्हाट्सएप पर संदेश भेजें।",
+        en: "Pay instantly via UPI or PayPal, request a custom weave on WhatsApp if sold out, or send a direct patronage tip.",
+        bn: "UPI বা PayPal দিয়ে কিনুন, স্টক শেষ হলে হোয়াটসঅ্যাপে কাস্টম অর্ডার দিন, অথবা তাঁতিকে সরাসরি টিপ পাঠান।",
+        hi: "UPI या PayPal से तुरंत खरीदें, स्टॉक खत्म होने पर व्हाट्सएप से कस्टम ऑर्डर करें, या बुनकर को सीधी टिप भेजें।",
       },
     },
   ],
@@ -265,14 +299,14 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       allowTargetClick: true,
       placement: "bottom",
       title: {
-        en: "Studio Language",
-        bn: "স্টুডিওর ভাষা",
-        hi: "स्टूडियो की भाषा",
+        en: "1. Choose Your Studio Language",
+        bn: "১. আপনার স্টুডিওর ভাষা বেছে নিন",
+        hi: "1. अपने स्टूडियो की भाषा चुनें",
       },
       description: {
-        en: "Tap here to switch the entire Artisan Studio into Bengali, Hindi, or English.",
-        bn: "পুরো কারিগর স্টুডিও বাংলা, হিন্দি বা ইংরেজিতে দেখতে এখানে ট্যাপ করুন।",
-        hi: "पूरा कारीगर स्टूडियो हिन्दी, बांग्ला या अंग्रेजी में देखने के लिए यहाँ टैप करें।",
+        en: "Tap here to switch every button and label in Artisan Studio to বাংলা, हिन्दी, or English.",
+        bn: "এখানে ট্যাপ করে পুরো কারিগর স্টুডিও বাংলা, हिन्दी বা English-এ ব্যবহার করুন।",
+        hi: "यहाँ टैप करके पूरे कारीगर स्टूडियो को हिन्दी, বাংলা या English में बदलें।",
       },
     },
     {
@@ -280,14 +314,14 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="studio-tabs"]',
       placement: "bottom",
       title: {
-        en: "Switch Studio Sections",
-        bn: "স্টুডিওর বিভাগসমূহ",
-        hi: "स्टूडियो के सभी सेक्शन",
+        en: "2. Four Studio Workspaces",
+        bn: "২. স্টুডিওর ৪টি সহজ বিভাগ",
+        hi: "2. स्टूडियो के 4 आसान सेक्शन",
       },
       description: {
-        en: "Move easily between adding a new craft, managing your catalog, store branding, and store insights.",
-        bn: "এখান থেকে নতুন শাড়ি যোগ করুন, ক্যাটালগ সামলান, প্রোফাইল সাজান এবং বিক্রির হিসাব দেখুন।",
-        hi: "यहाँ से नया उत्पाद जोड़ें, अपना कैटलॉग संभालें, ब्रांडिंग बदलें और बिक्री के आंकड़े देखें।",
+        en: "Add Craft creates new listings, My Catalog edits prices & stock, Branding sets your photo/UPI/QR, and Insights tracks views & tips.",
+        bn: "নতুন শাড়ি যোগ করুন, আমার ক্যাটালগে দাম ও স্টক বদলান, প্রোফাইল ও ব্র্যান্ডিংয়ে ছবি/UPI দিন এবং ইনসাইটসে বিক্রি দেখুন।",
+        hi: "नया उत्पाद जोड़ें, कैटलॉग में कीमत व स्टॉक बदलें, ब्रांडिंग में फ़ोटो/UPI/QR लगाएं और इनसाइट्स में व्यूज़ व टिप्स देखें।",
       },
     },
     {
@@ -295,14 +329,14 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="studio-photos"]',
       placement: "bottom",
       title: {
-        en: "1. Snap or Upload Photos",
-        bn: "১. শাড়ির ছবি তুলুন বা আপলোড করুন",
-        hi: "1. साड़ी की फोटो लें या अपलोड करें",
+        en: "3. Add Up to 8 Product Photos",
+        bn: "৩. শাড়ির ৮টি পর্যন্ত ছবি দিন",
+        hi: "3. उत्पाद की 8 फ़ोटो तक जोड़ें",
       },
       description: {
-        en: "Tap here to add up to 8 clear photos of your handloom piece. The first photo becomes your cover.",
-        bn: "এখানে ট্যাপ করে শাড়ির ৮টি পর্যন্ত পরিষ্কার ছবি দিন। প্রথম ছবিটি মূল কভার হবে।",
-        hi: "यहाँ टैप करके साड़ी की 8 साफ तस्वीरें जोड़ें। पहली तस्वीर मुख्य कवर बनेगी।",
+        en: "Tap to select or snap photos of the full saree, border, and pallu. The first photo becomes your storefront cover.",
+        bn: "এখানে ট্যাপ করে পুরো শাড়ি, পাড় ও আঁচলের পরিষ্কার ছবি তুলুন বা আপলোড করুন। প্রথম ছবিটি কভার হবে।",
+        hi: "यहाँ टैप करके पूरी साड़ी, बॉर्डर और पल्लू की साफ फ़ोटो लें या अपलोड करें। पहली फ़ोटो मुख्य कवर बनेगी।",
       },
     },
     {
@@ -310,14 +344,29 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="studio-voice-mic"]',
       placement: "top",
       title: {
-        en: "2. Hold & Speak Naturally",
-        bn: "২. চেপে ধরে নিজের ভাষায় বলুন",
-        hi: "2. दबाकर अपनी भाषा में बोलें",
+        en: "4. Hold Mic & Speak in Your Language",
+        bn: "৪. মাইক চেপে ধরে নিজের ভাষায় বলুন",
+        hi: "4. माइक दबाकर अपनी भाषा में बोलें",
       },
       description: {
-        en: "Hold the mic button and describe the fabric, weave, and price in Bengali or Hindi—no typing needed!",
-        bn: "মাইক বোতাম চেপে ধরে বাংলায় বা হিন্দিতে শাড়ির কাপড়, বুনন ও দাম বলুন—কোনো টাইপিং লাগবে না!",
-        hi: "माइक बटन दबाकर हिन्दी या बांग्ला में कपड़े, बुनाई और कीमत के बारे में बताएं—टाइप करने की जरूरत नहीं!",
+        en: "Press and hold the mic, then naturally describe the fabric, weave, and price in Bengali or Hindi. Release when done—zero typing!",
+        bn: "মাইক বোতাম চেপে ধরে বাংলায় বা হিন্দিতে শাড়ির কাপড়, বুনন ও দাম বলুন। বলা শেষ হলে ছেড়ে দিন—কোনো টাইপিং লাগবে না!",
+        hi: "माइक बटन दबाकर हिन्दी या बांग्ला में कपड़े, बुनाई और कीमत के बारे में बोलें। पूरा होने पर छोड़ दें—कोई टाइपिंग नहीं!",
+      },
+    },
+    {
+      id: "studio-pricing-stock",
+      selector: '[data-tour="studio-pricing-stock"]',
+      placement: "top",
+      title: {
+        en: "5. Set Price, Stock Quantity & Weaving Days",
+        bn: "৫. দাম, স্টক সংখ্যা ও বুননের সময় দিন",
+        hi: "5. कीमत, स्टॉक संख्या और बुनाई के दिन तय करें",
+      },
+      description: {
+        en: "Enter your selling price (or leave blank for AI valuation), set how many pieces are in stock, and add weaving days for custom orders.",
+        bn: "আপনার বিক্রয়মূল্য লিখুন (খালি রাখলে এআই দাম ঠিক করবে), কয়টি পিস স্টকে আছে দিন এবং কাস্টম অর্ডারের দিন লিখুন।",
+        hi: "अपनी कीमत लिखें (खाली छोड़ने पर AI अनुमान लगाएगा), उपलब्ध स्टॉक संख्या सेट करें और कस्टम ऑर्डर के दिन डालें।",
       },
     },
     {
@@ -325,44 +374,68 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="studio-generate"]',
       placement: "top",
       title: {
-        en: "3. Generate 3-Language Catalog",
-        bn: "৩. এআই দিয়ে ক্যাটালগ তৈরি করুন",
-        hi: "3. AI से कैटलॉग तैयार करें",
+        en: "6. Generate & Publish in 3 Languages",
+        bn: "৬. ৩টি ভাষায় তৈরি করে প্রকাশ করুন",
+        hi: "6. 3 भाषाओं में बनाएं और पब्लिश करें",
       },
       description: {
-        en: "Tap here and Gemini AI crafts your product title, story, and pricing in English, Bengali, and Hindi.",
-        bn: "এখানে ট্যাপ করলে এআই আপনার ছবি ও কথা থেকে ইংরেজি, বাংলা ও হিন্দিতে সুন্দর বিবরণ তৈরি করে দেবে।",
-        hi: "यहाँ टैप करते ही AI आपकी फोटो और आवाज़ से अंग्रेजी, बांग्ला और हिन्दी में कैटलॉग बना देगा।",
+        en: "Tap here—Gemini AI builds your English, Bengali, and Hindi titles and descriptions automatically. Review and publish to your store!",
+        bn: "এখানে ট্যাপ করলেই এআই আপনার ছবি ও কথা থেকে ইংরেজি, বাংলা ও হিন্দিতে ক্যাটালগ বানিয়ে দেবে।",
+        hi: "यहाँ टैप करते ही AI आपकी फ़ोटो और आवाज़ से अंग्रेजी, बांग्ला और हिन्दी में कैटलॉग तैयार कर देगा!",
       },
     },
+  ],
+
+  "studio-catalog": [
     {
       id: "studio-catalog-list",
       selector: '[data-tour="studio-catalog-list"]',
       placement: "top",
       title: {
-        en: "Manage Price & Stock Anytime",
-        bn: "দাম ও স্টক পরিবর্তন করুন",
-        hi: "कीमत और स्टॉक अपडेट करें",
+        en: "Manage Every Listing in Your Catalog",
+        bn: "আপনার ক্যাটালগের সব পণ্য সামলান",
+        hi: "अपने कैटलॉग की हर लिस्टिंग संभालें",
       },
       description: {
-        en: "Update your selling price, toggle In-Stock / Sold Out, or adjust available quantity with one tap.",
-        bn: "যেকোনো সময় শাড়ির দাম বদলান, স্টক বাড়ান-কমান বা হোয়াটসঅ্যাপে শেয়ার করুন।",
-        hi: "कभी भी कीमत बदलें, स्टॉक की संख्या अपडेट करें या सीधे व्हाट्सएप पर शेयर करें।",
+        en: "Edit any saree's ₹ price inline and tap Save, toggle In Stock / Sold Out, adjust quantity (- / +), or share straight to WhatsApp.",
+        bn: "এখান থেকে যেকোনো শাড়ির দাম বদলে Save দিন, In Stock / Sold Out চালু-বন্ধ করুন, সংখ্যা (- / +) কমান-বাড়ান বা শেয়ার করুন।",
+        hi: "यहाँ से किसी भी साड़ी की कीमत बदलकर Save करें, In Stock / Sold Out टॉगल करें, संख्या (- / +) बदलें या व्हाट्सएप पर शेयर करें।",
       },
     },
+  ],
+
+  "studio-branding": [
+    {
+      id: "studio-branding-uploaders",
+      selector: '[data-tour="studio-branding-uploaders"]',
+      placement: "top",
+      title: {
+        en: "Customize Profile, Banner & Payouts",
+        bn: "প্রোফাইল ছবি, ব্যানার ও পেমেন্ট সেট করুন",
+        hi: "प्रोफ़ाइल फ़ोटो, बैनर और पेमेंट सेट करें",
+      },
+      description: {
+        en: "Upload your avatar, 16:9 cover banner, and real UPI Payment QR code, then add your UPI ID, WhatsApp, and PayPal email to receive direct payouts.",
+        bn: "আপনার প্রোফাইল ছবি, ব্যানার ও আসল UPI QR কোড আপলোড করুন এবং সরাসরি টাকা পেতে UPI ID, WhatsApp ও PayPal ইমেইল দিন।",
+        hi: "अपनी फ़ोटो, 16:9 बैनर और असली UPI QR कोड अपलोड करें, और सीधा भुगतान पाने के लिए UPI ID, WhatsApp और PayPal ईमेल जोड़ें।",
+      },
+    },
+  ],
+
+  "studio-insights": [
     {
       id: "studio-insights-grid",
       selector: '[data-tour="studio-insights-grid"]',
       placement: "bottom",
       title: {
-        en: "Track Global Views & Tips",
-        bn: "দর্শক ও সরাসরি অনুদান দেখুন",
-        hi: "दुनिया भर के व्यूज़ और टिप्स देखें",
+        en: "Real-Time Store Impressions & Tips",
+        bn: "দোকানের দর্শক ও অনুদানের হিসাব",
+        hi: "लाइव स्टोर व्यूज़ और टिप्स",
       },
       description: {
-        en: "See how many patrons visited your storefront worldwide and track your UPI and PayPal tips.",
-        bn: "বিশ্বের কত দেশ থেকে ক্রেতারা আপনার দোকান দেখছেন এবং UPI ও PayPal অনুদান কত এসেছে তা দেখুন।",
-        hi: "देखें कि कितने देशों से खरीदार आपकी दुकान देख रहे हैं और UPI व PayPal से कितनी टिप मिली है।",
+        en: "Track how many buyers visited from India and abroad, and monitor your total UPI (₹) and PayPal ($) patronage tips.",
+        bn: "দেশ ও বিদেশের কত ক্রেতা আপনার দোকান দেখেছেন এবং UPI (₹) ও PayPal ($) মাধ্যমে কত টিপ পেয়েছেন তা দেখুন।",
+        hi: "देखें कि भारत और विदेश से कितने खरीदारों ने आपकी दुकान देखी और UPI (₹) व PayPal ($) से कितनी टिप मिली।",
       },
     },
   ],
@@ -374,14 +447,14 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       allowTargetClick: true,
       placement: "bottom",
       title: {
-        en: "Preferred Language",
-        bn: "আপনার পছন্দের ভাষা",
-        hi: "आपकी पसंदीदा भाषा",
+        en: "1. Change Language Anywhere",
+        bn: "১. ভাষা পরিবর্তন করুন",
+        hi: "1. भाषा बदलें",
       },
       description: {
-        en: "Switch your interface and craft story translations between English, বাংলা, and हिन्दी.",
-        bn: "এখান থেকে পুরো অ্যাপ এবং শাড়ির বিবরণের ভাষা পরিবর্তন করুন।",
-        hi: "यहाँ से पूरे ऐप और साड़ियों के विवरण की भाषा बदलें।",
+        en: "Switch between English, বাংলা, and हिन्दी to update all settings labels and craft stories instantly.",
+        bn: "এখান থেকে পুরো প্রোফাইল ও শাড়ির বিবরণ আপনার পছন্দের ভাষায় দেখুন।",
+        hi: "यहाँ से पूरी प्रोफ़ाइल और साड़ियों की कहानियां अपनी भाषा में देखें।",
       },
     },
     {
@@ -389,14 +462,14 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="profile-identity"]',
       placement: "bottom",
       title: {
-        en: "Photo & Display Name",
-        bn: "প্রোফাইল ছবি ও নাম",
-        hi: "प्रोफ़ाइल फ़ोटो और नाम",
+        en: "2. Profile Photo & Display Name",
+        bn: "২. প্রোফাইল ছবি ও নাম",
+        hi: "2. प्रोफ़ाइल फ़ोटो और नाम",
       },
       description: {
-        en: "Tap the camera icon to upload your profile picture and update your display name.",
-        bn: "ক্যামেরা আইকনে ট্যাপ করে আপনার ছবি আপলোড করুন এবং নাম পরিবর্তন করুন।",
-        hi: "कैमरा आइकन पर टैप करके अपनी फ़ोटो अपलोड करें और अपना नाम बदलें।",
+        en: "Tap the camera badge to upload a new profile picture, and update your Display Name used across orders and artisan interactions.",
+        bn: "ক্যামেরা আইকনে ট্যাপ করে প্রোফাইল ছবি বদলান এবং আপনার নাম লিখে Save করুন।",
+        hi: "कैमरा आइकन पर टैप करके प्रोफ़ाइल फ़ोटो बदलें और अपना नाम अपडेट करें।",
       },
     },
     {
@@ -404,14 +477,29 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="profile-preferences"]',
       placement: "top",
       title: {
-        en: "Currency & Global Settings",
-        bn: "মুদ্রা ও গ্লোবাল সেটিংস",
-        hi: "मुद्रा और ग्लोबल सेटिंग्स",
+        en: "3. Currency & Default Language",
+        bn: "৩. মুদ্রা ও পছন্দের ভাষা",
+        hi: "3. मुद्रा और डिफ़ॉल्ट भाषा",
       },
       description: {
-        en: "Choose whether to browse prices in Indian Rupees (₹) or US Dollars ($) across all storefronts.",
-        bn: "সব দোকানে শাড়ির দাম টাকায় (₹) নাকি ডলারে ($) দেখতে চান তা এখান থেকে ঠিক করুন।",
-        hi: "यहाँ से तय करें कि आप सभी दुकानों में कीमतें रुपये (₹) या डॉलर ($) में देखना चाहते हैं।",
+        en: "Set whether prices across all weaver storefronts appear in Indian Rupees (₹) or US Dollars ($), plus your default reading language.",
+        bn: "সব দোকানে দাম টাকায় (₹) নাকি ডলারে ($) দেখাবে এবং আপনার ডিফল্ট ভাষা এখান থেকে সেট করুন।",
+        hi: "तय करें कि सभी दुकानों में कीमतें रुपये (₹) या डॉलर ($) में दिखें, और अपनी डिफ़ॉल्ट भाषा चुनें।",
+      },
+    },
+    {
+      id: "profile-wishlist",
+      selector: '[data-tour="profile-wishlist"]',
+      placement: "top",
+      title: {
+        en: "4. Saved Handloom Creations",
+        bn: "৪. সংরক্ষিত পছন্দের শাড়ি",
+        hi: "4. सहेजे गए हथकरघा उत्पाद",
+      },
+      description: {
+        en: "Quickly jump back to handloom pieces you've bookmarked, with live prices in your selected currency.",
+        bn: "আপনার পছন্দ করে রাখা শাড়িগুলো এখান থেকে সহজেই আবার দেখতে পারবেন।",
+        hi: "आपके द्वारा सहेजी गई साड़ियाँ यहाँ आपकी चुनी हुई मुद्रा में दिखेंगी।",
       },
     },
   ],
@@ -423,29 +511,30 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       allowTargetClick: true,
       placement: "bottom",
       title: {
-        en: "Pick Your Language First",
-        bn: "প্রথমে আপনার ভাষা বেছে নিন",
-        hi: "पहले अपनी भाषा चुनें",
+        en: "1. Pick Your Language First",
+        bn: "১. প্রথমে ভাষা বেছে নিন",
+        hi: "1. पहले अपनी भाषा चुनें",
       },
       description: {
-        en: "Select বাংলা, हिन्दी, or English so every sign-in step is clear.",
-        bn: "বাংলা, हिन्दी বা English বেছে নিন যাতে সাইন-ইন করা সহজ হয়।",
-        hi: "हिन्दी, বাংলা या English चुनें ताकि साइन-इन करना आसान हो।",
+        en: "Switch to বাংলা, हिन्दी, or English so every sign-in option is clear in your native language.",
+        bn: "সাইন ইন শুরু করার আগে এখান থেকে বাংলা, हिन्दी বা English বেছে নিন।",
+        hi: "साइन इन करने से पहले यहाँ से हिन्दी, বাংলা या English चुनें।",
       },
     },
     {
       id: "login-role",
       selector: '[data-tour="login-role"]',
+      allowTargetClick: true,
       placement: "bottom",
       title: {
-        en: "Shopper or Artisan?",
-        bn: "ক্রেতা নাকি কারিগর?",
-        hi: "खरीदार या कारीगर?",
+        en: "2. Choose Buyer or Artisan",
+        bn: "২. ক্রেতা নাকি কারিগর বেছে নিন",
+        hi: "2. खरीदार या कारीगर चुनें",
       },
       description: {
-        en: "Choose 'I want to shop' to browse and buy, or 'I am an Artisan' to open your own loom studio.",
-        bn: "শাড়ি কিনতে চাইলে ক্রেতা এবং নিজের দোকান খুলতে চাইলে কারিগর বেছে নিন।",
-        hi: "खरीदारी के लिए ग्राहक चुनें या अपनी दुकान खोलने के लिए कारीगर विकल्प चुनें।",
+        en: "Select 'I want to shop' to browse and order handlooms, or 'I am an artisan' to unlock your voice-first AI Studio.",
+        bn: "শাড়ি কিনতে চাইলে ক্রেতা, আর নিজের দোকান ও এআই স্টুডিও খুলতে চাইলে কারিগর বেছে নিন।",
+        hi: "साड़ियाँ खरीदने के लिए ग्राहक चुनें, या अपना AI स्टूडियो और दुकान खोलने के लिए कारीगर चुनें।",
       },
     },
     {
@@ -453,14 +542,14 @@ export const TOUR_STEPS_BY_ROUTE: Record<TourRouteKey, TourStep[]> = {
       selector: '[data-tour="login-google"]',
       placement: "top",
       title: {
-        en: "One-Tap Google Sign-In",
-        bn: "এক ট্যাপে গুগল সাইন-ইন",
-        hi: "एक टैप में Google साइन-इन",
+        en: "3. One-Tap Google Sign-In",
+        bn: "৩. এক ট্যাপে গুগল সাইন-ইন",
+        hi: "3. एक टैप में Google साइन-इन",
       },
       description: {
-        en: "No password to remember—sign in safely in seconds using your Google account.",
-        bn: "কোনো পাসওয়ার্ড মনে রাখার দরকার নেই—আপনার গুগল অ্যাকাউন্ট দিয়ে নিরাপদে প্রবেশ করুন।",
-        hi: "कोई पासवर्ड याद रखने की जरूरत नहीं—अपने Google खाते से सुरक्षित रूप से साइन इन करें।",
+        en: "Tap here to sign in securely with Google—no new passwords needed.",
+        bn: "কোনো পাসওয়ার্ড ছাড়াই আপনার গুগল অ্যাকাউন্ট দিয়ে নিরাপদে প্রবেশ করুন।",
+        hi: "बिना किसी नए पासवर्ड के अपने Google खाते से सुरक्षित रूप से साइन इन करें।",
       },
     },
   ],

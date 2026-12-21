@@ -12,26 +12,27 @@
 [![Zero-Leak DevSecOps](https://img.shields.io/badge/DevSecOps-Zero--Leak%20Pre--Commit-success?style=flat&logo=git)](https://github.com/IamGeniusORG/Vernacular-AI)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178C6?style=flat&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0+-38B2AC?style=flat&logo=tailwind-css)](https://tailwindcss.com/)
-[![Seva First Innovation Challenge](https://img.shields.io/badge/Hackathon-Seva%20First%20Innovation%20Challenge-orange)](#)
-[![PayPal AI Hackathon](https://img.shields.io/badge/Hackathon-PayPal%20AI%20Hackathon-003087)](#)
+[![Multilingual](https://img.shields.io/badge/Languages-EN_%7C_বাংলা_%7C_हिन्दी-amber)](#)
+[![Zero Commission](https://img.shields.io/badge/Commission-0%25_Direct_to_Weaver-success)](#)
 
 > **Empowering rural Indian weavers with voice-first multimodal AI, localized digital boutiques, native-grade mobile app UX, 100% zero-commission domestic commerce, and global cross-border export powered by PayPal.**
 
 ---
 
-## 💡 The Dual Hackathon Mission
+## 💡 Mission & Platform Impact
 
 India's traditional handloom sector sustains over **4.3 million weavers and artisans**, producing some of the world's finest hand-loomed textiles (Jamdani, Taant, Baluchari, Khadi, Tussar Silk). Despite their exceptional craftsmanship, over **80% of artisans remain excluded from digital and global commerce** due to:
 1. **Linguistic & Literacy Barriers:** Mainstream platforms (Amazon, Etsy, Shopify) require English fluency, complex SKU spreadsheets, and manual text copywriting.
 2. **Predatory Middlemen:** Aggregators and regional intermediaries take 30%–50% cuts, keeping rural weavers at subsistence income levels.
 3. **Cross-Border Export Friction:** International shoppers crave authentic heritage textiles, but rural artisans cannot manage currency conversion, international merchant accounts, or export cataloging.
 
-### Submission Alignment
+### Core Ecosystem Pillars
 
-| Track | Hackathon Focus | How Our Solution Delivers |
+| Pillar | Focus | How Vernacular AI Delivers |
 |---|---|---|
-| 🇮🇳 **Seva First Innovation Challenge** | Rural Empowerment & Digital Inclusion | **Zero-Typing Studio:** Artisans snap a photo and record a voice description in their native language (Bengali/Hindi). **0% Platform Cut:** 100% direct-to-weaver UPI QR payments and WhatsApp commerce ensure every single rupee goes directly to the weaver. **Native-Grade PWA:** Zero mobile lag, optimistic UI updates, and offline resilience for low-bandwidth village conditions. |
-| 🌍 **PayPal AI Hackathon** | Next-Gen AI & Global Cross-Border Commerce | **AI Global Pricing Engine:** Gemini 2.5 Flash analyzes weave complexity to generate fair domestic INR prices, premium USD export pricing (`price_usd`), and heritage storytelling (`export_description`). **PayPal React SDK:** International buyers checkout seamlessly with PayPal while artisans receive global funds straight to their linked PayPal account. |
+| 🇮🇳 **Rural Digital Inclusion** | Voice-First & Zero-Commission Commerce | **Zero-Typing Studio:** Artisans snap photos and record a voice description in their native language (Bengali/Hindi). **0% Platform Cut:** 100% direct-to-weaver UPI QR payments and WhatsApp commerce ensure every rupee goes straight to the weaver. **Native-Grade PWA:** Zero mobile lag, optimistic UI updates, and offline resilience for low-bandwidth village conditions. |
+| 🌍 **Global Cross-Border Export** | AI Valuation & International Checkout | **AI Global Pricing Engine:** Gemini 2.5 Flash analyzes weave complexity to generate fair domestic INR prices, premium USD export pricing (`price_usd`), and heritage storytelling (`export_description`). **PayPal React SDK:** International buyers checkout seamlessly with PayPal while artisans receive global funds straight to their linked PayPal account. |
+| ✨ **Guided Multilingual Onboarding** | Zero-Friction First-Visit Discovery | **One-Time Spotlight Coach Marks:** Route-aware dark spotlight tooltips walk first-time buyers and weavers step-by-step through language switching, sample storefronts, studio voice recording, catalog management, and profile preferences—in English, Bengali, or Hindi. |
 
 ---
 
@@ -563,4 +564,4 @@ Both frontend and backend are live on [Render](https://render.com/):
 
 ## 📄 License & Attribution
 
-Developed for the **Seva First Innovation Challenge** and the **PayPal AI Hackathon**. Dedicated to preserving and celebrating India's rich artisanal heritage on the global stage.
+Built for rural handloom artisans and global textile patrons—dedicated to preserving and celebrating India's living artisanal heritage with zero middleman commissions.

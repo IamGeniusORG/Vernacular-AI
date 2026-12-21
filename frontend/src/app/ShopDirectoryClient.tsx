@@ -12,7 +12,6 @@ import Marquee from "@/components/Marquee";
 import UniversalAvatar from "@/components/UniversalAvatar";
 import UserDropdown from "@/components/UserDropdown";
 import LanguageToggle from "@/components/LanguageToggle";
-import TourHelpButton from "@/components/TourHelpButton";
 import { LanguageTransitionWrapper } from "@/components/LanguageTransitionProvider";
 import { createClient } from "@/utils/supabase/client";
 import { getProductImage } from "@/lib/placeholders";
@@ -398,8 +397,9 @@ export default function ShopDirectoryClient({ artisans }: Props) {
             <div data-tour="language-toggle">
               <LanguageToggle />
             </div>
-            <TourHelpButton compact />
-            <UserDropdown />
+            <div data-tour="auth-entry">
+              <UserDropdown />
+            </div>
           </div>
         </div>
       </header>
@@ -645,17 +645,19 @@ export default function ShopDirectoryClient({ artisans }: Props) {
           </div>
         ) : (
           <div className="flex flex-col space-y-3 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 md:gap-8 md:space-y-0">
-            {filteredArtisans.map((artisan) => {
+            {filteredArtisans.map((artisan, idx) => {
               const crafts = ["Jamdani", "Taant", "Silk", "Khadi", "Baluchari"];
               const craftTag = crafts[artisan.id.charCodeAt(0) % crafts.length];
               const productCount = artisan.products ? artisan.products.length : 0;
               const latestProduct = artisan.products?.find((p) => Boolean((p.images && p.images.length > 0) || p.image_url));
               const coverImage = artisan.banner_url || (latestProduct ? getProductImage(latestProduct) : null);
+              const isSampleTanmay = (artisan.full_name || "").toLowerCase().includes("tanmay");
 
               return (
                 <Link
                   key={artisan.id}
                   href={`/shop/${artisan.id}`}
+                  data-tour={isSampleTanmay ? "sample-artisan" : idx === 0 ? "artisan-card" : undefined}
                   onClick={() => saveScrollPosition()}
                   className="group block w-full bg-white rounded-2xl md:rounded-3xl overflow-hidden border border-stone-200/90 shadow-2xs hover:shadow-xl hover:-translate-y-0.5 md:hover:-translate-y-1 transition-all duration-300 relative"
                 >

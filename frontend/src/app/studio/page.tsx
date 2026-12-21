@@ -13,7 +13,6 @@ import Link from "next/link";
 import { playfair } from "@/lib/fonts";
 import { useLanguage } from "@/context/LanguageContext";
 import LanguageToggle from "@/components/LanguageToggle";
-import TourHelpButton from "@/components/TourHelpButton";
 import { LanguageTransitionWrapper } from "@/components/LanguageTransitionProvider";
 import type { Session } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/client";
@@ -320,6 +319,13 @@ export default function Home() {
 
   // Studio Navigation Tabs: "craft" | "catalog" | "branding" | "insights"
   const [activeTab, setActiveTab] = useState<"craft" | "catalog" | "branding" | "insights">("craft");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (activeTab === "catalog" || activeTab === "branding" || activeTab === "insights") {
+      window.dispatchEvent(new CustomEvent("vernacular:studio-tab", { detail: activeTab }));
+    }
+  }, [activeTab]);
   const [products, setProducts] = useState<Product[]>([]);
   const inventory = products;
   const setInventory = setProducts;
@@ -1741,7 +1747,6 @@ export default function Home() {
             <div data-tour="language-toggle">
               <LanguageToggle compact />
             </div>
-            <TourHelpButton compact />
             <UserDropdown compact onOpenProfileDrawer={() => setIsProfileOpen(true)} />
           </div>
         </header>
@@ -2042,7 +2047,7 @@ export default function Home() {
               />
 
               {/* Image Uploaders */}
-              <div className="space-y-4">
+              <div data-tour="studio-branding-uploaders" className="space-y-4">
                 {/* Profile Photo Uploader */}
                 <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
                   <div className="flex items-center justify-between mb-2">
@@ -2636,7 +2641,7 @@ export default function Home() {
               </section>
 
               {/* Step 3 — Initial Pricing & Inventory */}
-              <section>
+              <section data-tour="studio-pricing-stock">
                 <div className="flex items-center gap-2 mb-3">
                   <div className="w-6 h-6 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold">3</div>
                   <h2 className="text-base font-bold text-slate-800">Pricing & Inventory</h2>
