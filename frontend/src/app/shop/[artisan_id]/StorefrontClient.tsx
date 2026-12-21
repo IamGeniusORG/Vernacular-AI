@@ -14,6 +14,7 @@ import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import UniversalAvatar from "@/components/UniversalAvatar";
 import UserDropdown from "@/components/UserDropdown";
 import LanguageToggle from "@/components/LanguageToggle";
+import TourHelpButton from "@/components/TourHelpButton";
 import { LanguageTransitionWrapper } from "@/components/LanguageTransitionProvider";
 import { usePreferences } from "@/context/PreferencesContext";
 import { enqueueOfflineAction } from "@/lib/offlineQueue";
@@ -490,7 +491,10 @@ export default function StorefrontClient({ products, artisan }: Props) {
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
-            <LanguageToggle />
+            <div data-tour="language-toggle">
+              <LanguageToggle />
+            </div>
+            <TourHelpButton compact />
             {isOwner && (
               <Link
                 href="/studio"
@@ -613,7 +617,7 @@ export default function StorefrontClient({ products, artisan }: Props) {
               </div>
             </div>
 
-            <div className="inline-flex bg-stone-100 p-1 rounded-xl shadow-inner border border-stone-200/80 w-full sm:w-auto">
+            <div data-tour="storefront-checkout-mode" className="inline-flex bg-stone-100 p-1 rounded-xl shadow-inner border border-stone-200/80 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => {
@@ -798,8 +802,8 @@ export default function StorefrontClient({ products, artisan }: Props) {
           <div className="flex-1 h-px bg-stone-300"></div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4 md:gap-x-6 md:gap-y-12">
-          {gridProducts.map((product) => {
+        <div data-tour="heritage-grid" className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4 md:gap-x-6 md:gap-y-12">
+          {gridProducts.map((product, idx) => {
             const displayPrice = product.price || product.price_inr;
             const usdPrice = getProductUsdPrice(product);
             const stock = product.stock_quantity !== undefined && product.stock_quantity !== null
@@ -950,6 +954,7 @@ export default function StorefrontClient({ products, artisan }: Props) {
                   )}
 
                   {/* Actions */}
+                  <div data-tour={idx === 0 ? "product-actions" : undefined} className="w-full">
                   {destination === "international" ? (
                     <div className="flex flex-col gap-1.5 sm:gap-2 mt-1 sm:mt-2 w-full">
                       <div className="flex items-center justify-between px-1">
@@ -1095,6 +1100,7 @@ export default function StorefrontClient({ products, artisan }: Props) {
                       </button>
                     </div>
                   )}
+                  </div>
                 </div>
               </div>
             );

@@ -12,6 +12,7 @@ import Marquee from "@/components/Marquee";
 import UniversalAvatar from "@/components/UniversalAvatar";
 import UserDropdown from "@/components/UserDropdown";
 import LanguageToggle from "@/components/LanguageToggle";
+import TourHelpButton from "@/components/TourHelpButton";
 import { LanguageTransitionWrapper } from "@/components/LanguageTransitionProvider";
 import { createClient } from "@/utils/supabase/client";
 import { getProductImage } from "@/lib/placeholders";
@@ -394,7 +395,10 @@ export default function ShopDirectoryClient({ artisans }: Props) {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <LanguageToggle />
+            <div data-tour="language-toggle">
+              <LanguageToggle />
+            </div>
+            <TourHelpButton compact />
             <UserDropdown />
           </div>
         </div>
@@ -441,6 +445,7 @@ export default function ShopDirectoryClient({ artisans }: Props) {
 
               {userRole === "customer" ? (
                 <div
+                  data-tour="studio-nav"
                   title="Artisan Studio is reserved for verified artisan accounts (Currently logged in as Patron / Buyer)"
                   className="w-full sm:w-auto px-8 py-4 rounded-full bg-stone-200/60 text-stone-400 border-2 border-stone-300/80 font-bold text-sm text-center cursor-not-allowed select-none opacity-60 flex items-center justify-center gap-2"
                 >
@@ -452,6 +457,7 @@ export default function ShopDirectoryClient({ artisans }: Props) {
               ) : (
                 <Link
                   href="/studio"
+                  data-tour="studio-nav"
                   className="w-full sm:w-auto px-8 py-4 rounded-full bg-transparent hover:bg-neutral-900/5 text-neutral-900 border-2 border-neutral-900 font-bold text-sm transition text-center"
                 >
                   {t("hero_become_artisan")}
@@ -520,7 +526,7 @@ export default function ShopDirectoryClient({ artisans }: Props) {
           </p>
 
           {/* Integrated Search Bar with Native Voice Recognition (Sticky on Scroll) */}
-          <div className="w-full max-w-xl mx-auto mt-6 sticky top-16 z-30 bg-[#F9F8F6]/95 backdrop-blur-md p-3 rounded-3xl border border-stone-200/80 shadow-xs flex flex-col items-center">
+          <div data-tour="voice-search" className="w-full max-w-xl mx-auto mt-6 sticky top-16 z-30 bg-[#F9F8F6]/95 backdrop-blur-md p-3 rounded-3xl border border-stone-200/80 shadow-xs flex flex-col items-center">
             <div className="relative w-full">
               <div className="absolute inset-y-0 left-4 sm:left-5 flex items-center pointer-events-none text-neutral-400">
                 <Search size={18} />

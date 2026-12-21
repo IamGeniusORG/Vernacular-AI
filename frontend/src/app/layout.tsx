@@ -28,6 +28,7 @@ import { PreferencesProvider } from "@/context/PreferencesContext";
 import { ArtisanProvider } from "@/context/ArtisanContext";
 import { LanguageTransitionProvider } from "@/components/LanguageTransitionProvider";
 import BackendKeepAlive from "@/components/BackendKeepAlive";
+import CoachMarkTour from "@/components/CoachMarkTour";
 import PwaRegister from "@/components/PwaRegister";
 import PwaUpdater from "@/components/PwaUpdater";
 import CookieConsent from "@/components/CookieConsent";
@@ -121,6 +122,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <LanguageTransitionProvider>
                 {children}
                 <MobileBottomNav />
+                <CoachMarkTour />
                 <BackendKeepAlive />
                 <PwaRegister />
                 <PwaUpdater />

@@ -7,6 +7,7 @@ import { playfair } from "@/lib/fonts";
 import { Loader2, ShoppingBag, Sparkles } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import LanguageToggle from "@/components/LanguageToggle";
+import TourHelpButton from "@/components/TourHelpButton";
 import { LanguageTransitionWrapper } from "@/components/LanguageTransitionProvider";
 
 function LoginContent() {
@@ -68,8 +69,11 @@ function LoginContent() {
 
   return (
     <div className="min-h-screen bg-[#F9F8F6] flex flex-col items-center justify-center p-4 relative font-sans">
-      <div className="absolute top-4 right-4 z-20" data-no-lang-transition>
-        <LanguageToggle />
+      <div className="absolute top-4 right-4 z-20 flex items-center gap-2" data-no-lang-transition>
+        <div data-tour="language-toggle">
+          <LanguageToggle />
+        </div>
+        <TourHelpButton compact />
       </div>
 
       <LanguageTransitionWrapper
@@ -94,7 +98,7 @@ function LoginContent() {
           )}
 
           {/* Role Selection */}
-          <div className="space-y-3">
+          <div className="space-y-3" data-tour="login-role">
             <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-500">
               Select Your Role
             </label>
@@ -172,7 +176,7 @@ function LoginContent() {
           </div>
 
           {/* Google Sign In Button */}
-          <div className="pt-2">
+          <div className="pt-2" data-tour="login-google">
             <button
               type="button"
               onClick={handleGoogleSignIn}

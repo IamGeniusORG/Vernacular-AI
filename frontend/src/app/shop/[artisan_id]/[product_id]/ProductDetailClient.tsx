@@ -27,6 +27,7 @@ import { PayPalButtons } from "@paypal/react-paypal-js";
 import { type Artisan, type Product, getLocalizedProductTitle, getLocalizedProductDesc } from "@/lib/api";
 import { useLanguage } from "@/context/LanguageContext";
 import { usePreferences } from "@/context/PreferencesContext";
+import TourHelpButton from "@/components/TourHelpButton";
 import { playfair } from "@/lib/fonts";
 import UniversalAvatar from "@/components/UniversalAvatar";
 import { enqueueOfflineAction, isOffline } from "@/lib/offlineQueue";
@@ -286,6 +287,7 @@ export default function ProductDetailClient({ artisan, product }: Props) {
             >
               {copiedLink ? <Check size={16} className="text-emerald-600" /> : <Share2 size={16} />}
             </button>
+            <TourHelpButton compact />
           </div>
         </div>
       </header>
@@ -296,7 +298,7 @@ export default function ProductDetailClient({ artisan, product }: Props) {
           {/* Left Column: Large Product Imagery & Audio (5-6 Cols) */}
           <div className="lg:col-span-6 flex flex-col gap-4">
             {/* Main Hero Image Container */}
-            <div className="relative w-full aspect-[4/5] sm:aspect-square md:aspect-[4/5] rounded-3xl overflow-hidden bg-white border border-stone-200 shadow-md">
+            <div data-tour="product-gallery" className="relative w-full aspect-[4/5] sm:aspect-square md:aspect-[4/5] rounded-3xl overflow-hidden bg-white border border-stone-200 shadow-md">
               <Image
                 key={currentHeroImage}
                 src={currentHeroImage}
@@ -360,7 +362,7 @@ export default function ProductDetailClient({ artisan, product }: Props) {
 
             {/* Audio Story Section */}
             {product.audio_url && (
-              <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 flex flex-col gap-2">
+              <div data-tour="product-audio" className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-4 flex flex-col gap-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
                     <Volume2 size={15} className="text-amber-700" />
@@ -413,7 +415,7 @@ export default function ProductDetailClient({ artisan, product }: Props) {
           <div className="lg:col-span-6 flex flex-col space-y-6">
             <div>
               {/* Regional Craft Badge */}
-              <div className="flex flex-wrap items-center gap-2 mb-2">
+              <div data-tour="product-authenticity" className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#C85A32]/10 text-[#C85A32] border border-[#C85A32]/20">
                   {artisan.district || "Heritage Handloom"}
                 </span>
@@ -470,7 +472,7 @@ export default function ProductDetailClient({ artisan, product }: Props) {
             </div>
 
             {/* ── Call-To-Action Commerce Block ── */}
-            <div className="p-5 bg-white border border-stone-200/90 rounded-3xl shadow-sm space-y-4">
+            <div data-tour="product-actions" className="p-5 bg-white border border-stone-200/90 rounded-3xl shadow-sm space-y-4">
               {/* Estimated Weaving Time Badge */}
               {isSoldOut && weavingDays && weavingDays > 0 && (
                 <div className="flex items-center gap-2 p-2.5 bg-amber-50 border border-amber-200/90 text-amber-900 rounded-xl text-xs font-semibold animate-in fade-in">

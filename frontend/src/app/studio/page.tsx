@@ -13,6 +13,7 @@ import Link from "next/link";
 import { playfair } from "@/lib/fonts";
 import { useLanguage } from "@/context/LanguageContext";
 import LanguageToggle from "@/components/LanguageToggle";
+import TourHelpButton from "@/components/TourHelpButton";
 import { LanguageTransitionWrapper } from "@/components/LanguageTransitionProvider";
 import type { Session } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/client";
@@ -1737,7 +1738,10 @@ export default function Home() {
                 <span>Install</span>
               </button>
             )}
-            <LanguageToggle compact />
+            <div data-tour="language-toggle">
+              <LanguageToggle compact />
+            </div>
+            <TourHelpButton compact />
             <UserDropdown compact onOpenProfileDrawer={() => setIsProfileOpen(true)} />
           </div>
         </header>
@@ -1814,7 +1818,7 @@ export default function Home() {
         {/* ── Segmented Navigation Control & Studio Body Wrapped with Language Transition ── */}
         <LanguageTransitionWrapper className="flex-1 flex flex-col min-h-0 overflow-hidden">
           <div className="px-3 sm:px-5 pt-2 pb-2 bg-white border-b border-slate-100 z-10 shrink-0">
-            <div className="flex items-center gap-1 overflow-x-auto scrollbar-none py-0.5 px-0.5 bg-slate-100/90 rounded-xl">
+            <div data-tour="studio-tabs" className="flex items-center gap-1 overflow-x-auto scrollbar-none py-0.5 px-0.5 bg-slate-100/90 rounded-xl">
               <button
                 type="button"
                 onClick={() => setActiveTab("craft")}
@@ -1931,7 +1935,8 @@ export default function Home() {
                   </button>
                 </div>
               ) : (
-                <StudioCatalog
+                <div data-tour="studio-catalog-list">
+                  <StudioCatalog
                   inventory={inventory}
                   priceDrafts={priceDrafts}
                   onPriceDraftChange={(productId, val) =>
@@ -1945,6 +1950,7 @@ export default function Home() {
                   onShare={handleShareCatalogProduct}
                   onDelete={initiateDelete}
                 />
+                </div>
               )}
             </div>
           ) : activeTab === "branding" ? (
@@ -2357,7 +2363,7 @@ export default function Home() {
               ) : (
                 <div className="space-y-4">
                   {/* Metric Cards Grid */}
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div data-tour="studio-insights-grid" className="grid grid-cols-2 gap-2.5">
                     {/* Total Views Card */}
                     <div className="p-3.5 bg-gradient-to-br from-indigo-50 to-white border border-indigo-100 rounded-2xl shadow-xs">
                       <div className="flex items-center justify-between mb-2">
@@ -2479,7 +2485,7 @@ export default function Home() {
             <div className="space-y-7">
 
               {/* Step 1 — Multi Image */}
-              <section>
+              <section data-tour="studio-photos">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <div className="w-6 h-6 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold">1</div>
@@ -2568,6 +2574,7 @@ export default function Home() {
                     <div className="flex flex-col items-center gap-3">
                       <button
                         type="button"
+                        data-tour="studio-voice-mic"
                         aria-label={isRecording ? "Recording voice note. Release to stop." : "Hold to record spoken handloom description"}
                         aria-pressed={isRecording}
                         onMouseDown={startRecording}
@@ -2880,6 +2887,7 @@ export default function Home() {
               </div>
             )}
             <button
+              data-tour="studio-generate"
               onClick={generate}
               disabled={!canGenerate}
               className={`w-full py-4 rounded-2xl font-extrabold text-base transition-all flex justify-center items-center gap-2 shadow-xl ${
