@@ -1,7 +1,7 @@
-// Vernacular AI Native Service Worker (v8-phulia-refresh)
+// Vernacular AI Native Service Worker (v9-coach-marks)
 // Fail-Safe Architecture, Safe Timeout Resolution & Aggressive Cache Purging
 
-const CACHE_NAME = "vernacular-v8-phulia-refresh";
+const CACHE_NAME = "vernacular-v9-coach-marks";
 const URLS_TO_PRECACHE = [
   "/",
   "/shop",
