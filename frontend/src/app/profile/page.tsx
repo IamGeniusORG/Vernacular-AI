@@ -23,6 +23,7 @@ import {
 import UniversalAvatar from "@/components/UniversalAvatar";
 import UserDropdown from "@/components/UserDropdown";
 import LanguageToggle from "@/components/LanguageToggle";
+import GitHubStarButton from "@/components/GitHubStarButton";
 import { LanguageTransitionWrapper } from "@/components/LanguageTransitionProvider";
 import { usePreferences } from "@/context/PreferencesContext";
 import { useArtisan } from "@/context/ArtisanContext";
@@ -256,6 +257,7 @@ export default function BuyerProfilePage() {
             <div data-tour="language-toggle">
               <LanguageToggle />
             </div>
+            <GitHubStarButton compact />
             <Link
               href="/login"
               className="px-4 py-2 bg-stone-900 text-white rounded-full text-xs font-semibold hover:bg-stone-800 transition shadow-sm"
@@ -322,6 +324,7 @@ export default function BuyerProfilePage() {
           <div data-tour="language-toggle">
             <LanguageToggle />
           </div>
+          <GitHubStarButton compact />
           <UserDropdown />
         </div>
       </header>

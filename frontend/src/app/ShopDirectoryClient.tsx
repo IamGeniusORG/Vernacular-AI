@@ -12,6 +12,7 @@ import Marquee from "@/components/Marquee";
 import UniversalAvatar from "@/components/UniversalAvatar";
 import UserDropdown from "@/components/UserDropdown";
 import LanguageToggle from "@/components/LanguageToggle";
+import GitHubStarButton from "@/components/GitHubStarButton";
 import { LanguageTransitionWrapper } from "@/components/LanguageTransitionProvider";
 import { createClient } from "@/utils/supabase/client";
 import { getProductImage } from "@/lib/placeholders";
@@ -397,6 +398,7 @@ export default function ShopDirectoryClient({ artisans }: Props) {
             <div data-tour="language-toggle">
               <LanguageToggle />
             </div>
+            <GitHubStarButton />
             <div data-tour="auth-entry">
               <UserDropdown />
             </div>

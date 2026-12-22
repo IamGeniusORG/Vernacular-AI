@@ -1,7 +1,7 @@
-// Vernacular AI Native Service Worker (v10-tour-onboarding)
+// Vernacular AI Native Service Worker (v11-github-star-and-tour-fix)
 // Fail-Safe Architecture, Safe Timeout Resolution & Aggressive Cache Purging
 
-const CACHE_NAME = "vernacular-v10-tour-onboarding";
+const CACHE_NAME = "vernacular-v11-github-star-and-tour-fix";
 const URLS_TO_PRECACHE = [
   "/",
   "/shop",

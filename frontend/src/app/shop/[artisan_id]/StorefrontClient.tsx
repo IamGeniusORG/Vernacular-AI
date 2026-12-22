@@ -14,6 +14,7 @@ import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import UniversalAvatar from "@/components/UniversalAvatar";
 import UserDropdown from "@/components/UserDropdown";
 import LanguageToggle from "@/components/LanguageToggle";
+import GitHubStarButton from "@/components/GitHubStarButton";
 import { LanguageTransitionWrapper } from "@/components/LanguageTransitionProvider";
 import { usePreferences } from "@/context/PreferencesContext";
 import { enqueueOfflineAction } from "@/lib/offlineQueue";
@@ -493,6 +494,7 @@ export default function StorefrontClient({ products, artisan }: Props) {
             <div data-tour="language-toggle">
               <LanguageToggle />
             </div>
+            <GitHubStarButton compact />
             {isOwner && (
               <Link
                 href="/studio"

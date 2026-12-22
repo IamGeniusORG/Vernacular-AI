@@ -9,6 +9,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
 interface ArtisanContextType {
   artisanId: string | null;
+  accountCreatedAt: string | null;
   profileName: string;
   profilePhone: string;
   whatsappNumber: string;
@@ -81,6 +82,7 @@ const ArtisanContext = createContext<ArtisanContextType | undefined>(undefined);
 export function ArtisanProvider({ children }: { children: React.ReactNode }) {
   const initialProfile = getInitialCachedProfile();
   const [artisanId, setArtisanId] = useState<string | null>(() => initialProfile?.id || null);
+  const [accountCreatedAt, setAccountCreatedAt] = useState<string | null>(null);
   const [profileName, setProfileName] = useState(() => initialProfile?.full_name || "");
   const [profilePhone, setProfilePhone] = useState(() => cleanPhone(initialProfile?.phone_number));
   const [whatsappNumber, setWhatsappNumber] = useState(() => cleanPhone(initialProfile?.whatsapp_number));
@@ -171,6 +173,7 @@ export function ArtisanProvider({ children }: { children: React.ReactNode }) {
       if (!user || !mounted) return;
 
       setArtisanId(user.id);
+      setAccountCreatedAt(user.created_at || null);
       const metaName =
         user.user_metadata?.full_name ||
         user.user_metadata?.name ||
@@ -265,6 +268,7 @@ export function ArtisanProvider({ children }: { children: React.ReactNode }) {
         }
         if (mounted) {
           setArtisanId(null);
+          setAccountCreatedAt(null);
           setProfileName("");
           setProfilePhone("");
           setWhatsappNumber("");
@@ -439,6 +443,7 @@ export function ArtisanProvider({ children }: { children: React.ReactNode }) {
       }
     }
     setArtisanId(null);
+    setAccountCreatedAt(null);
     setProfileName("");
     setProfilePhone("");
     setWhatsappNumber("");
@@ -496,6 +501,7 @@ export function ArtisanProvider({ children }: { children: React.ReactNode }) {
     <ArtisanContext.Provider
       value={{
         artisanId,
+        accountCreatedAt,
         profileName,
         profilePhone,
         whatsappNumber,

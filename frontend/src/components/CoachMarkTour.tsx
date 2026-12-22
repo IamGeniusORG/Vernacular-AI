@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback, useRef, useSyncExternalStore }
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
+import { useArtisan } from "@/context/ArtisanContext";
 import {
   getTourRouteKey,
   TOUR_STEPS_BY_ROUTE,
@@ -58,6 +59,7 @@ function resolveStepElement(step: TourStep): HTMLElement | null {
 export default function CoachMarkTour() {
   const pathname = usePathname();
   const { activeLanguage } = useLanguage();
+  const { artisanId, accountCreatedAt, isLoading: isAuthLoading } = useArtisan();
 
   const isMounted = useIsClient();
   const [isOpen, setIsOpen] = useState(false);
@@ -82,14 +84,25 @@ export default function CoachMarkTour() {
     return candidates.filter((step) => resolveStepElement(step) !== null);
   }, []);
 
-  const markTourSeen = useCallback((key: TourRouteKey) => {
-    if (typeof window === "undefined") return;
-    try {
-      localStorage.setItem(`vernacular_tour_seen_${key}`, "1");
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
+  const isNewAccount = useCallback((): boolean => {
+    if (!artisanId || !accountCreatedAt) return false;
+    const createdMs = new Date(accountCreatedAt).getTime();
+    if (Number.isNaN(createdMs)) return false;
+    const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
+    return Date.now() - createdMs <= TWO_HOURS_MS;
+  }, [artisanId, accountCreatedAt]);
+
+  const markTourSeen = useCallback(
+    (key: TourRouteKey) => {
+      if (typeof window === "undefined" || !artisanId) return;
+      try {
+        localStorage.setItem(`vernacular_tour_seen_${artisanId}_${key}`, "1");
+      } catch {
+        // ignore storage errors
+      }
+    },
+    [artisanId]
+  );
 
   const closeTour = useCallback(() => {
     setIsOpen(false);
@@ -102,10 +115,12 @@ export default function CoachMarkTour() {
 
   const startTourForKey = useCallback(
     (key: TourRouteKey) => {
-      if (typeof window === "undefined") return;
+      if (typeof window === "undefined" || isAuthLoading || !artisanId || !isNewAccount()) {
+        return;
+      }
 
       try {
-        const alreadySeen = localStorage.getItem(`vernacular_tour_seen_${key}`);
+        const alreadySeen = localStorage.getItem(`vernacular_tour_seen_${artisanId}_${key}`);
         if (alreadySeen === "1") return;
       } catch {
         // ignore
@@ -119,19 +134,19 @@ export default function CoachMarkTour() {
       setStepIndex(0);
       setIsOpen(true);
     },
-    [collectVisibleSteps]
+    [isAuthLoading, artisanId, isNewAccount, collectVisibleSteps]
   );
 
-  // One-time auto-trigger when user lands on a new page for the first time
+  // One-time auto-trigger when a new account lands on a new page for the first time
   useEffect(() => {
-    if (!isMounted || !routeKey) return;
+    if (!isMounted || isAuthLoading || !routeKey) return;
 
     const timer = setTimeout(() => {
       startTourForKey(routeKey);
     }, 650);
 
     return () => clearTimeout(timer);
-  }, [isMounted, routeKey, startTourForKey]);
+  }, [isMounted, isAuthLoading, routeKey, startTourForKey]);
 
   // One-time auto-trigger for Studio sub-tabs (My Catalog, Branding, Insights)
   useEffect(() => {
